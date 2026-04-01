@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 
@@ -17,6 +17,9 @@ const Navbar = () => {
     document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
+
   return (
     <motion.nav
       className="fixed top-0 left-0 right-0 z-50 glass-panel border-0 border-b"
@@ -24,6 +27,11 @@ const Navbar = () => {
       animate={{ y: 0 }}
       transition={{ delay: 1.8, duration: 0.6 }}
     >
+      {/* Scroll progress bar */}
+      <motion.div
+        className="absolute bottom-0 left-0 right-0 h-[2px] origin-left"
+        style={{ scaleX, background: "var(--gradient-primary)" }}
+      />
       <div className="container mx-auto flex items-center justify-between px-6 py-4">
         <button onClick={() => scrollTo("#hero")} className="text-lg font-bold gradient-text font-mono tracking-wider">
           AR.
