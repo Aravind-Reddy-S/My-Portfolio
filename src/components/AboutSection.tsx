@@ -41,14 +41,25 @@ const AboutSection = () => {
           {highlights.map((item, i) => (
             <motion.div
               key={item.label}
-              className="glass-panel-hover p-6 text-center"
+              className="glass-panel-hover p-6 text-center group relative overflow-hidden"
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
+              whileHover={{ scale: 1.05, rotateX: 5, rotateY: -5 }}
+              style={{ transformStyle: "preserve-3d", perspective: 600 }}
             >
-              <item.icon className="w-6 h-6 text-primary mx-auto mb-3" />
-              <h3 className="text-sm font-semibold text-foreground mb-1">{item.label}</h3>
-              <p className="text-xs text-muted-foreground">{item.desc}</p>
+              <motion.div
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                style={{ background: "radial-gradient(circle at 50% 30%, hsl(var(--primary) / 0.15) 0%, transparent 70%)" }}
+              />
+              <motion.div
+                whileHover={{ rotate: 360 }}
+                transition={{ duration: 0.6 }}
+              >
+                <item.icon className="w-6 h-6 text-primary mx-auto mb-3 relative z-10" />
+              </motion.div>
+              <h3 className="text-sm font-semibold text-foreground mb-1 relative z-10">{item.label}</h3>
+              <p className="text-xs text-muted-foreground relative z-10">{item.desc}</p>
             </motion.div>
           ))}
         </div>

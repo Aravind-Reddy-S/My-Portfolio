@@ -6,8 +6,8 @@ const contacts = [
   {
     icon: Mail,
     label: "Email",
-    value: "mailaravindreddy083@gmail.com",
-    href: "mailto:mailaravindreddy083@gmail.com",
+    value: "aravindreddy1916@gmail.com",
+    href: "mailto:aravindreddy1916@gmail.com",
   },
   {
     icon: Github,
@@ -49,14 +49,20 @@ const ContactSection = () => {
               href={c.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-panel-hover p-6 flex flex-col items-center gap-3 flex-1 hoverable"
+              className="glass-panel-hover p-6 flex flex-col items-center gap-3 flex-1 hoverable group relative overflow-hidden"
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.2 + i * 0.1 }}
+              whileHover={{ scale: 1.05, rotateY: 5 }}
+              style={{ transformStyle: "preserve-3d", perspective: 600 }}
             >
-              <c.icon className="w-5 h-5 text-primary" />
-              <span className="text-xs font-mono text-muted-foreground">{c.label}</span>
-              <span className="text-sm text-foreground">{c.value}</span>
+              <motion.div
+                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                style={{ background: "radial-gradient(circle at 50% 50%, hsl(var(--primary) / 0.1) 0%, transparent 70%)" }}
+              />
+              <c.icon className="w-5 h-5 text-primary relative z-10" />
+              <span className="text-xs font-mono text-muted-foreground relative z-10">{c.label}</span>
+              <span className="text-sm text-foreground relative z-10">{c.value}</span>
             </motion.a>
           ))}
         </div>
